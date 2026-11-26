@@ -1,0 +1,62 @@
+{
+  "data_as_of": "2024-11-20",
+  "source": "India Meteorological Department (IMD) / Open-Meteo",
+  "disclaimer": "Sample recorded fixture data for evaluation and testing. Reflects 3-day regional agro-meteorological advisory.",
+  "districts": {
+    "Nagpur": {
+      "state": "Maharashtra",
+      "temp_max_c": 31.5,
+      "temp_min_c": 17.2,
+      "humidity_percent": 58,
+      "rainfall_prob_percent": 10,
+      "rainfall_mm": 0.0,
+      "condition": "Clear Sky / मुख्यतः साफ मौसम",
+      "advisory_hi": "मौसम मुख्यतः साफ रहने की संभावना है। कपास की चुगाई एवं गेहूं की बुवाई का कार्य जारी रखें।",
+      "advisory_mr": "हवामान कोरडे राहील. कापूस वेचणी आणि रब्बी गहू पेरणीची कामे वेळेत पूर्ण करावीत."
+    },
+    "Akola": {
+      "state": "Maharashtra",
+      "temp_max_c": 32.8,
+      "temp_min_c": 16.5,
+      "humidity_percent": 52,
+      "rainfall_prob_percent": 5,
+      "rainfall_mm": 0.0,
+      "condition": "Sunny / स्वच्छ सूर्यप्रकाश",
+      "advisory_hi": "तेज धूप और शुष्क मौसम की संभावना। चने की फसल में पहली सिंचाई की तैयारी करें।",
+      "advisory_mr": "सूर्यप्रकाश स्वच्छ राहील. हरभरा पिकामध्ये आवश्यकतेनुसार पाणी व्यवस्थापन करावे."
+    },
+    "Amravati": {
+      "state": "Maharashtra",
+      "temp_max_c": 32.0,
+      "temp_min_c": 16.8,
+      "humidity_percent": 55,
+      "rainfall_prob_percent": 5,
+      "rainfall_mm": 0.0,
+      "condition": "Sunny / ऊन",
+      "advisory_hi": "मौसम शुष्क रहेगा। कपास में अंतिम चुगाई करें और अवशेषों का उचित प्रबंधन करें।",
+      "advisory_mr": "हवामान कोरडे राहील. कापूस वेचणी पूर्ण करून शेताची स्वच्छता ठेवावी."
+    },
+    "Pune": {
+      "state": "Maharashtra",
+      "temp_max_c": 29.5,
+      "temp_min_c": 15.0,
+      "humidity_percent": 62,
+      "rainfall_prob_percent": 15,
+      "rainfall_mm": 0.0,
+      "condition": "Partly Cloudy / अंशतः ढगाळ",
+      "advisory_hi": "सुबह हल्की ठंड रहेगी। रबी प्याज की नर्सरी एवं सब्जियों में नियमित निगरानी रखें।",
+      "advisory_mr": "सकाळी गारठा राहील. रब्बी कांदा रोपवाटिका आणि भाजीपाला पिकांवर लक्ष ठेवावे."
+    },
+    "Indore": {
+      "state": "Madhya Pradesh",
+      "temp_max_c": 28.5,
+      "temp_min_c": 14.2,
+      "humidity_percent": 50,
+      "rainfall_prob_percent": 0,
+      "rainfall_mm": 0.0,
+      "condition": "Clear / साफ मौसम",
+      "advisory_hi": "मौसम अनुकूल है। गेहूं की बुवाई के लिए सर्वोत्तम समय है, अनुशंसित बीज दर का उपयोग करें।",
+      "advisory_mr": "हवामान अनुकूल आहे. गहू पेरणीसाठी योग्य वेळ असून सुधारित वाणांचा वापर करावा."
+    }
+  }
+}
