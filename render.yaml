@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: sagveek-agri-assistant
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: APP_ENV
+        value: production
