@@ -2,8 +2,8 @@
 
 | Phase | Description | Status | Evidence / Artifact |
 |---|---|---|---|
-| **Phase 0** | Repo scaffold, Docker Compose, Makefile, Traceability Matrix, CI | IN PROGRESS | `REQUIREMENTS_TRACEABILITY.md`, `Makefile`, `docker-compose.yml` |
-| **Phase 1** | Ingestion (M5), Vector Store (M6), Retrieval (M7), Grounded Generation (M9), 50-100 Docs, Glossary | PENDING | `data/source_register.csv`, `data/glossary.csv`, `tests/test_m5_ingestion.py` |
+| **Phase 0** | Repo scaffold, Docker Compose, Makefile, Traceability Matrix, CI | DONE | `REQUIREMENTS_TRACEABILITY.md`, `Makefile`, `docker-compose.yml` |
+| **Phase 1** | Ingestion (M5), Vector Store (M6), Retrieval (M7), Grounded Generation (M9), 50-100 Docs, Glossary | DONE | `data/source_register.csv` (64 docs), `data/glossary.csv` (155 terms), `tests/test_m5_ingestion.py`, `tests/test_m7_retrieval.py` |
 | **Phase 2** | ASR (M2), TTS (M11), VAD, Normalization, Confidence, Audio Benchmarks, Recording Protocol | PENDING | `src/modules/m2_asr/`, `docs/RECORDING_PROTOCOL.md` |
 | **Phase 3** | Live Tools (M8: Agmarknet & IMD), Intent Routing & Entity Extraction (M3), Code-mixed Handling | PENDING | `src/modules/m8_tools/`, `src/modules/m3_nlu/` |
 | **Phase 4** | Translation & Glossary (M4), Marathi Support, WhatsApp Webhook (M1), Web Simulator UI | PENDING | `src/modules/m4_translation/`, `simulator/index.html` |

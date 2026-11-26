@@ -1,0 +1,156 @@
+term_id,category,english,hindi,marathi
+T001,crop,Cotton,कपास,कापूस
+T002,crop,Wheat,गेहूं,गहू
+T003,crop,Soybean,सोयाबीन,सोयाबीन
+T004,crop,Paddy/Rice,धान/चावल,भात/धान
+T005,crop,Chickpea/Gram,चना,हरभरा
+T006,crop,Pigeonpea/Arhar,अरहर/तुअर,तूर
+T007,crop,Maize/Corn,मक्का,मका
+T008,crop,Sugarcane,गन्ना,ऊस
+T009,crop,Onion,प्याज,कांदा
+T010,crop,Groundnut/Peanut,मूंगफली,भुईमूग
+T011,crop,Mustard,सरसों,मोहरी
+T012,crop,Green Gram/Moong,मूंग,मूग
+T013,crop,Black Gram/Urad,उड़द,उडीद
+T014,crop,Tomato,टमाटर,टोमॅटो
+T015,crop,Potato,आलू,बटाटा
+T016,crop,Chilli,मिर्च,मिरची
+T017,crop,Garlic,लहसुन,लसूण
+T018,crop,Ginger,अदरक,आले
+T019,crop,Turmeric,हल्दी,हळद
+T020,crop,Bajra/Pearl Millet,बाजरा,बाजरी
+T021,pest,Pink Bollworm,गुलाबी सुंडी,गुलाबी बोंडअळी
+T022,pest,American Bollworm,अमेरिकन सुंडी,अमेरिकन बोंडअळी
+T023,pest,Spotted Bollworm,चित्तीदार सुंडी,ठिपक्यांची बोंडअळी
+T024,pest,Whitefly,सफेद मक्खी,पांढरी माशी
+T025,pest,Aphids,माहू/चेपा,मावा
+T026,pest,Jassids/Leafhopper,हरा तेला/फुदका,तुडतुडे
+T027,pest,Thrips,चुरड़ा/थ्रिप्स,फुलकिडे/थ्रिप्स
+T028,pest,Fall Armyworm,फॉल आर्मीवर्म/सैनिक कीट,लष्करी अळी
+T029,pest,Stem Borer,तना छेदक,खोडकिडा
+T030,pest,Brown Plant Hopper,भूरा फुदका,तपकिरी तुडतुडे
+T031,pest,Pod Borer,फली छेदक,घाटे अळी
+T032,pest,Gall Midge,गाल मिज,गाळ माशी
+T033,pest,Gundhi Bug,गांधी बग,गुंधी ढेकूण
+T034,pest,Termite,दीमक,वाळवी
+T035,pest,Cutworm,कटवर्म/कतरनी कीट,कटवर्म
+T036,pest,Mealybug,मिलीबग,पिठ्या ढेकूण
+T037,pest,Red Spider Mite,लाल मकड़ी,लाल कोळी
+T038,pest,Fruit Fly,फल मक्खी,फळमाशी
+T039,pest,Leaf Miner,पत्ती सुरंगक कीट,पाने पोखरणारी अळी
+T040,pest,Heliothis,हेलियोथिस,हेलिओथिस
+T041,disease,Yellow Leaves/Chlorosis,पीली पत्तियां/क्लोरोसिस,पिवळी पाने
+T042,disease,Parawilt/Sudden Wilt,पैराविल्ट/अचानक मुरझाना,पॅराविल्ट/उभळणे
+T043,disease,Root Rot,जड़ सड़न,मूळकूज
+T044,disease,Fusarium Wilt,उकठा/फ्यूजेरियम विल्ट,मर रोग
+T045,disease,Powdery Mildew,चूर्णिल आसिता/छाछ्या,भुरी
+T046,disease,Downy Mildew,मृदुरोमिल आसिता/तुलसिता,केवडा रोग
+T047,disease,Rust,गेरुआ/रतुआ,तांबेरा
+T048,disease,Bacterial Blight,जीवाणु अंगमारी,जिवाणू करपा
+T049,disease,Leaf Curl Virus,पत्ती मरोड़ विषाणु,पर्णगुच्छ/चुरडा मुरडा
+T050,disease,Yellow Mosaic Virus,पीला मोजेक विषाणु,पिवळा मोझॅक
+T051,disease,Blast Disease,ब्लास्ट/झोंका रोग,करपा
+T052,disease,Sheath Blight,शीथ ब्लाइट,शीथ ब्लाइट
+T053,disease,Early Blight,अगेती अंगमारी,लवकर येणारा करपा
+T054,disease,Late Blight,पछेती अंगमारी,उशिरा येणारा करपा
+T055,disease,Purple Blotch,बैंगनी धब्बा,जांभळा करपा
+T056,disease,Anthracnose,एंथ्रेक्नोज/श्याम वर्ण,अँथ्रॅकनोज
+T057,disease,Collar Rot,कॉलर सड़न,खोडकूज
+T058,disease,Damping Off,आर्द्र गलन,रोपांची मर
+T059,disease,Smut,कंडुआ,काजळी/काणी
+T060,disease,Tikka Disease,टिक्का रोग,टिक्का रोग
+T061,chemical,Urea,यूरिया,युरिया
+T062,chemical,DAP (Di-ammonium Phosphate),डीएपी,डीएपी
+T063,chemical,MOP (Muriate of Potash),एमओपी/पोटाश,एमओपी/पोटॅश
+T064,chemical,Single Super Phosphate,एसएसपी/सिंगल सुपर फॉस्फेट,एसएसपी
+T065,chemical,Zinc Sulphate,जिंक सल्फेट,झिंक सल्फेट
+T066,chemical,Magnesium Sulphate,मैग्नीशियम सल्फेट,मॅग्नेशियम सल्फेट
+T067,chemical,Ferrous Sulphate,फेरस सल्फेट/लोहा,फेरस सल्फेट
+T068,chemical,Boron/Borax,बोरॉन/बोरेक्स,बोरॉन
+T069,chemical,Imidacloprid,इमिडाक्लोप्रिड,इमिडाक्लोप्रिड
+T070,chemical,Chlorpyrifos,क्लोरपायरीफॉस,क्लोरपायरीफॉस
+T071,chemical,Acephate,एसीफेट,एसीफेट
+T072,chemical,Thiamethoxam,थियामेथोक्सम,थायमेथोक्साम
+T073,chemical,Fipronil,फिप्रोनिल,फिप्रोनिल
+T074,chemical,Spinosad,स्पिनोसैड,स्पिनोसॅड
+T075,chemical,Emamectin Benzoate,एमामेक्टिन बेंजोएट,इमामेक्टिन बेन्झोएट
+T076,chemical,Cartap Hydrochloride,कार्टाप हाइड्रोक्लोराइड,कार्टाप हायड्रोक्लोराईड
+T077,chemical,Chlorantraniliprole (Coragen),कोरोजन/क्लोरेंट्रानिलीप्रोल,कोराजन
+T078,chemical,Mancozeb,मैनकोजेब,मँकोझेब
+T079,chemical,Carbendazim,कार्बेंडाजिम,कार्बेन्डाझिम
+T080,chemical,Hexaconazole,हेक्साकोनाजोल,हेक्झाकोनाझोल
+T081,chemical,Propiconazole,प्रोपिकोनाजोल,प्रोपिकोनाझोल
+T082,chemical,Copper Oxychloride,कॉपर ऑक्सीक्लोराइड,कॉपर ऑक्सिक्लोराईड
+T083,chemical,Streptocycline,स्ट्रेप्टोसाइक्लिन,स्ट्रेप्टोसायक्लिन
+T084,chemical,Neem Oil/Azadirachtin,नीम तेल/एजाडिराक्टिन,निंबोळी तेल/अझाडिरॅक्टिन
+T085,chemical,Trichoderma,ट्राइकोडर्मा,ट्रायकोडर्मा
+T086,chemical,Pseudomonas,स्यूडोमोनास,स्यूडोमोनास
+T087,chemical,Glyphosate,ग्लाइफोसेट,ग्लायफोसेट
+T088,chemical,Pendimethalin,पेंडीमेथालिन,पेंडीमेथालिन
+T089,chemical,Atrazine,एट्राजीन,अ‍ॅट्राझिन
+T090,chemical,2-4-D,२-४-डी,२-४-डी
+T091,practice,Sowing,बुवाई/बिजाई,पेरणी
+T092,practice,Transplanting,रोपाई,पुनर्लागवड/रोप लावणी
+T093,practice,Irrigation,सिंचाई,पाणी व्यवस्थापन/सिंचन
+T094,practice,Drip Irrigation,टपक सिंचाई,ठिबक सिंचन
+T095,practice,Sprinkler Irrigation,फव्वारा सिंचाई,तुषार सिंचन
+T096,practice,Weeding/Interculture,निराई-गुड़ाई,खुरपणी/कोळपणी
+T097,practice,Fertilizer Application,उर्वरक/खाद डालना,खत व्यवस्थापन
+T098,practice,Foliar Spray,पत्तियों पर छिड़काव,पानांवर फवारणी
+T099,practice,Seed Treatment,बीज उपचार,बीजप्रक्रिया
+T100,practice,Harvesting,कटाई/फसल कटाई,कापणी/काढणी
+T101,practice,Threshing,गहाई/मड़ाई,मळणी
+T102,practice,Soil Testing,मिट्टी परीक्षण,माती परीक्षण
+T103,practice,Crop Rotation,फसल चक्र,पीक फेरपालट
+T104,practice,Intercropping,अंतरवर्ती फसल/मिश्रित खेती,आंतरपीक
+T105,practice,Deep Plowing,गहरी जुताई,खोल नांगरट
+T106,practice,Mulching,मल्चिंग/पलवार,आच्छादन/मल्चिंग
+T107,practice,Pruning,कटाई-छंटाई,छाटणी
+T108,practice,Germination,अंकुरण,उगवण
+T109,practice,Spacing,पौधों की दूरी,झाडांमधील अंतर
+T110,practice,Pheromone Trap,कामोत्तेजक प्रपंच/फेरोमोन ट्रैप,कामगंध सापळे
+T111,scheme,PM-KISAN,पीएम-किसान सम्मान निधि,पीएम-किसान सन्मान निधी
+T112,scheme,PMFBY (Crop Insurance),प्रधानमंत्री फसल बीमा योजना,पंतप्रधान पीक विमा योजना
+T113,scheme,Soil Health Card,मृदा स्वास्थ्य कार्ड,मृदा आरोग्य पत्रिका
+T114,scheme,PM Krishi Sinchayee Yojana,पीएम कृषि सिंचाई योजना,पीएम कृषी सिंचन योजना
+T115,scheme,Kisan Credit Card (KCC),किसान क्रेडिट कार्ड,किसान क्रेडिट कार्ड
+T116,scheme,Sub-Mission on Agri Mechanization,कृषि यंत्रीकरण उप-मिशन,कृषी यांत्रिकीकरण उप-अभियान
+T117,scheme,e-NAM,राष्ट्रीय कृषि बाजार (ई-नाम),राष्ट्रीय कृषी बाजार (ई-नाम)
+T118,scheme,Minimum Support Price (MSP),न्यूनतम समर्थन मूल्य (एमएसपी),हमीभाव/किमान आधारभूत किंमत
+T119,scheme,Kisan Call Centre,किसान कॉल सेंटर,किसान कॉल सेंटर
+T120,scheme,KVK (Krishi Vigyan Kendra),कृषि विज्ञान केंद्र,कृषी विज्ञान केंद्र
+T121,market,Mandi/Market Yard,कृषि उपज मंडी/बाजार,कृषी उत्पन्न बाजार समिती/मार्केट यार्ड
+T122,market,Arrival Volume,आवक,आवक
+T123,market,Modal Price,मॉडल भाव/औसत भाव,सरासरी दर/मोडल भाव
+T124,market,Minimum Price,न्यूनतम भाव,किमान दर
+T125,market,Maximum Price,अधिकतम भाव,कमाल दर
+T126,market,Quintal (100 kg),क्विंटल,क्विंटल
+T127,market,Commission Agent,आढ़ती/कमीशन एजेंट,आडत्या
+T128,market,Auction,नीलामी/बोली,लिलाव
+T129,weather,Rainfall/Precipitation,वर्षा/बारिश,पाऊस
+T130,weather,Temperature,तापमान,तापमान
+T131,weather,Humidity,आर्द्रता/नमी,हवेतील आर्द्रता
+T132,weather,Wind Speed,हवा की गति,वाऱ्याचा वेग
+T133,weather,Cloudy Sky,बादल छाए रहना,ढगाळ वातावरण
+T134,weather,Drought,सूखा/अकाल,दुष्काळ
+T135,weather,Frost/Cold Wave,पाला/शीत लहर,थंडीची लाट/धुकं
+T136,weather,Hailstorm,ओलावृष्टि,गारपीट
+T137,season,Kharif (Monsoon),खरीफ,खरीप
+T138,season,Rabi (Winter),रबी,रब्बी
+T139,season,Zaid (Summer),जायद/गर्मी,उन्हाळी
+T140,safety,Safety Note/Warning,सुरक्षा चेतावनी,सुरक्षा चेतावणी
+T141,safety,Personal Protective Equipment (PPE),सुरक्षात्मक उपकरण/मास्क,संरक्षक उपकरणे/मास्क
+T142,safety,Pre-Harvest Interval (PHI),कटाई पूर्व प्रतीक्षा अवधि,कापणीपूर्व प्रतीक्षा कालावधी
+T143,safety,Chemical Poisoning First Aid,विषाक्तता प्राथमिक उपचार,विषबाधा प्रथमोपचार
+T144,safety,Label Instructions,लेबल निर्देश,लेबलवरील सूचना
+T145,general,Agronomist/Scientist,कृषि वैज्ञानिक,कृषी शास्त्रज्ञ
+T146,general,Extension Officer,कृषि विस्तार अधिकारी,कृषी विस्तार अधिकारी
+T147,general,Yield,पैदावार/उपज,उत्पादन/उतारा
+T148,general,Acre,एकड़,एकर
+T149,general,Hectare,हेक्टेयर,हेक्टर
+T150,general,Fertility,उर्वरकता,सुपीकता
+T151,general,Biopesticide,जैविक कीटनाशक,जैविक कीटकनाशक
+T152,general,Organic Farming,जैविक/प्राकृतिक खेती,सेंद्रिय/नैसर्गिक शेती
+T153,general,Deficiency,कमी/न्यूनता,कमतरता
+T154,general,Symptoms,लक्षण,लक्षणे
+T155,general,Dosage,मात्रा/खुराक,प्रमाण/मात्रा
