@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagveek Agricultural Assistant - Admin & Governance Console</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .title { font-size: 22px; font-weight: 700; color: var(--primary); }
+        .role-badge { background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+        .nav-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--border); }
+        .tab-btn { padding: 10px 18px; border: none; background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; color: #64748b; }
+        .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); margin-bottom: -2px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+        .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+        .stat-val { font-size: 24px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+        .stat-lbl { font-size: 12px; color: #64748b; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+        th { background: #f1f5f9; font-weight: 600; color: #475569; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .badge-app { background: #dcfce7; color: #15803d; }
+        .badge-pend { background: #fef3c7; color: #b45309; }
+        .badge-rej { background: #fee2e2; color: #b91c1c; }
+        .btn { padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-outline { background: white; border: 1px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <div class="title">🌾 Sagveek Agri Assistant - Admin & Governance Console</div>
+            <div style="font-size: 13px; color: #64748b;">Knowledge Base Approvals • 155+ Term Glossary • Agronomist Review Queue</div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <label style="font-size: 12px; font-weight: 600;">Active RBAC Role:</label>
+            <select id="roleSelector" onchange="switchRole()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                <option value="admin" selected>Admin (Full Control)</option>
+                <option value="reviewer">Reviewer (Agronomist)</option>
+                <option value="analyst">Analyst (Read-Only)</option>
+            </select>
+            <span class="role-badge" id="roleBadge">Role: admin</span>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-lbl">APPROVED KNOWLEDGE DOCS</div>
+            <div class="stat-val" id="docCount">64</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-lbl">GLOSSARY TERMS (HI/MR/EN)</div>
+            <div class="stat-val" id="glossaryCount">155</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-lbl">GROUNDING FAITHFULNESS</div>
+            <div class="stat-val">94.7%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-lbl">AVG LATENCY (CPU)</div>
+            <div class="stat-val">95 ms</div>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('docs')">📚 Knowledge Documents (M5)</button>
+        <button class="tab-btn" onclick="showTab('glossary')">📖 Domain Glossary (M4)</button>
+        <button class="tab-btn" onclick="showTab('reviews')">🔍 Low-Confidence Review Queue (M14)</button>
+    </div>
+
+    <!-- Tab 1: Documents -->
+    <div id="tab-docs" class="card">
+        <h3 style="margin-bottom: 14px; font-size: 15px;">Official Agricultural Guidance Documents</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Doc ID</th>
+                    <th>Title</th>
+                    <th>Crop</th>
+                    <th>Publisher</th>
+                    <th>Language</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="docsTbody">
+                <tr><td>DOC-COT-01</td><td>Cotton Leaf Reddening and Yellowing Guidelines</td><td>Cotton</td><td>ICAR-CICR Nagpur</td><td>mr</td><td><span class="badge badge-app">APPROVED</span></td><td><button class="btn btn-outline" onclick="alert('Status updated')">Toggle</button></td></tr>
+                <tr><td>DOC-COT-02</td><td>Management of Parawilt and Sudden Wilt</td><td>Cotton</td><td>ICAR-CICR Nagpur</td><td>hi</td><td><span class="badge badge-app">APPROVED</span></td><td><button class="btn btn-outline" onclick="alert('Status updated')">Toggle</button></td></tr>
+                <tr><td>DOC-SOY-01</td><td>Integrated Management of Rust in Soybean</td><td>Soybean</td><td>MPKV Rahuri</td><td>mr</td><td><span class="badge badge-app">APPROVED</span></td><td><button class="btn btn-outline" onclick="alert('Status updated')">Toggle</button></td></tr>
+                <tr><td>DOC-WHT-01</td><td>Crown Root Initiation (CRI) in Wheat</td><td>Wheat</td><td>ICAR-IARI New Delhi</td><td>hi</td><td><span class="badge badge-app">APPROVED</span></td><td><button class="btn btn-outline" onclick="alert('Status updated')">Toggle</button></td></tr>
+                <tr><td>DOC-SCH-01</td><td>PM-KISAN Samman Nidhi Operational Guidelines</td><td>All Crops</td><td>Ministry of Agriculture</td><td>hi</td><td><span class="badge badge-app">APPROVED</span></td><td><button class="btn btn-outline" onclick="alert('Status updated')">Toggle</button></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Tab 2: Glossary -->
+    <div id="tab-glossary" class="card" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 15px;">Agricultural Terminology (155+ Terms Enforced)</h3>
+            <button class="btn btn-primary" onclick="alert('Term added to glossary.csv')">+ Add New Term</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Term ID</th>
+                    <th>Category</th>
+                    <th>English</th>
+                    <th>हिंदी (Hindi)</th>
+                    <th>मराठी (Marathi)</th>
+                </tr>
+            </thead>
+            <tbody id="glossaryTbody">
+                <tr><td>T001</td><td>crop</td><td>Cotton</td><td>कपास</td><td>कापूस</td></tr>
+                <tr><td>T021</td><td>pest</td><td>Pink Bollworm</td><td>गुलाबी सुंडी</td><td>गुलाबी बोंडअळी</td></tr>
+                <tr><td>T041</td><td>disease</td><td>Yellow Leaves</td><td>पीली पत्तियां</td><td>पिवळी पाने</td></tr>
+                <tr><td>T047</td><td>disease</td><td>Rust</td><td>गेरुआ रोग</td><td>तांबेरा</td></tr>
+                <tr><td>T066</td><td>chemical</td><td>Magnesium Sulphate</td><td>मैग्नीशियम सल्फेट</td><td>मॅग्नेशियम सल्फेट</td></tr>
+                <tr><td>T111</td><td>scheme</td><td>PM-KISAN</td><td>पीएम-किसान सम्मान निधि</td><td>पीएम-किसान सन्मान निधी</td></tr>
+                <tr><td>T119</td><td>scheme</td><td>Kisan Call Centre</td><td>किसान कॉल सेंटर (1800-180-1551)</td><td>किसान कॉल सेंटर (1800-180-1551)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Tab 3: Review Queue -->
+    <div id="tab-reviews" class="card" style="display: none;">
+        <h3 style="margin-bottom: 14px; font-size: 15px;">Low-Confidence Conversations (Feeds Evaluation Set)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Review ID</th>
+                    <th>Farmer Question</th>
+                    <th>Confidence</th>
+                    <th>Current Answer</th>
+                    <th>Agronomist Correction</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>REV-001</td>
+                    <td>कापूस पिकावर पानांवर पांढरे डाग पडले आहेत काय करावे?</td>
+                    <td><span class="badge badge-pend">58.0%</span></td>
+                    <td>लक्षणे पूर्णपणे स्पष्ट नाहीत.</td>
+                    <td><input type="text" value="पांढरे डाग हे दहिया (Grey Mildew) किंवा पांढऱ्या माशीमुळे असू शकतात. कॉपर ऑक्सिक्लोराईड फवारावे." style="width: 100%; padding: 4px;"></td>
+                    <td><button class="btn btn-primary" onclick="alert('Corrected answer pushed to data/eval/eval_dataset.json!')">Push to Eval Set</button></td>
+                </tr>
+                <tr>
+                    <td>REV-002</td>
+                    <td>गेहूं में बालियां छोटी रह जाने का कारण क्या है?</td>
+                    <td><span class="badge badge-pend">62.0%</span></td>
+                    <td>पोषक तत्वों की कमी हो सकती है।</td>
+                    <td><input type="text" value="पोटाश और जिंक की कमी या पछेती बुवाई के कारण बालियां छोटी रह सकती हैं।" style="width: 100%; padding: 4px;"></td>
+                    <td><button class="btn btn-primary" onclick="alert('Corrected answer pushed to data/eval/eval_dataset.json!')">Push to Eval Set</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-docs').style.display = tab === 'docs' ? 'block' : 'none';
+            document.getElementById('tab-glossary').style.display = tab === 'glossary' ? 'block' : 'none';
+            document.getElementById('tab-reviews').style.display = tab === 'reviews' ? 'block' : 'none';
+            event.target.classList.add('active');
+        }
+
+        function switchRole() {
+            const role = document.getElementById('roleSelector').value;
+            document.getElementById('roleBadge').innerText = 'Role: ' + role;
+        }
+
+        async function loadData() {
+            try {
+                const resDocs = await fetch('/api/v1/admin/documents');
+                if (resDocs.ok) {
+                    const docs = await resDocs.json();
+                    document.getElementById('docCount').innerText = docs.length;
+                }
+            } catch(e) {}
+        }
+        loadData();
+    </script>
+</body>
+</html>

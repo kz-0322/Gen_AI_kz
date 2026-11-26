@@ -8,6 +8,8 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 
+from src.api.routes_admin import router as admin_router
+from src.api.routes_privacy import router as privacy_router
 from src.api.routes_simulator import router as simulator_router
 from src.api.routes_whatsapp import router as whatsapp_router
 from src.config import get_settings
@@ -34,6 +36,18 @@ app.add_middleware(
 # Mount API Routers
 app.include_router(whatsapp_router)
 app.include_router(simulator_router)
+app.include_router(admin_router)
+app.include_router(privacy_router)
+
+
+@app.get("/admin", response_class=HTMLResponse, tags=["Admin Console"])
+async def serve_admin_ui():
+    """Serve the Admin Console HTML page."""
+    admin_path = "admin/public/index.html"
+    if os.path.exists(admin_path):
+        with open(admin_path, "r", encoding="utf-8") as f:
+            return HTMLResponse(content=f.read())
+    return HTMLResponse(content="<h3>Admin console not found</h3>", status_code=404)
 
 
 @app.get("/simulator", response_class=HTMLResponse, tags=["Simulator"])
