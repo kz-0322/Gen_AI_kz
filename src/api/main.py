@@ -1,11 +1,15 @@
 """FastAPI Application Entrypoint for Voice-First Multilingual Agricultural Assistant."""
 
+import os
 import time
 from typing import Any, Dict
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
+from src.api.routes_simulator import router as simulator_router
+from src.api.routes_whatsapp import router as whatsapp_router
 from src.config import get_settings
 
 settings = get_settings()
@@ -26,6 +30,20 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount API Routers
+app.include_router(whatsapp_router)
+app.include_router(simulator_router)
+
+
+@app.get("/simulator", response_class=HTMLResponse, tags=["Simulator"])
+async def serve_simulator_ui():
+    """Serve the Web Simulator HTML page."""
+    sim_path = "simulator/index.html"
+    if os.path.exists(sim_path):
+        with open(sim_path, "r", encoding="utf-8") as f:
+            return HTMLResponse(content=f.read())
+    return HTMLResponse(content="<h3>Simulator not found</h3>", status_code=404)
 
 # Simple latency and request counter metrics for Prometheus
 METRICS = {

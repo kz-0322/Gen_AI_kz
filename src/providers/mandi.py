@@ -15,6 +15,19 @@ class MandiPriceProvider(MandiTool):
     Every response MUST include the explicit 'data as of <date>' timestamp.
     """
 
+    MANDI_NAMES_DEVANAGARI = {
+        "akola": "अकोला",
+        "amravati": "अमरावती",
+        "nagpur": "नागपूर",
+        "indore": "इंदौर",
+        "latur": "लातूर",
+        "lasalgaon": "लासलगाव",
+        "ujjain": "उज्जैन",
+        "jalna": "जालना",
+        "pune": "पुणे",
+        "nashik": "नाशिक",
+    }
+
     def __init__(
         self,
         fixture_path: str = "data/fixtures/mandi_prices_fixture.json",
@@ -117,20 +130,21 @@ class MandiPriceProvider(MandiTool):
             }
         else:
             mandi_name = top_match["mandi"]
+            mandi_display = self.MANDI_NAMES_DEVANAGARI.get(mandi_name.lower(), mandi_name) if language in ("mr", "hi") else mandi_name
             modal = top_match["modal_price"]
             min_p = top_match["min_price"]
             max_p = top_match["max_price"]
 
             if language == "mr":
                 formatted_text = (
-                    f"{mandi_name} मार्केट यार्डात {top_match.get('commodity_mr', commodity)}चा "
+                    f"{mandi_display} मार्केट यार्डात {top_match.get('commodity_mr', commodity)}चा "
                     f"सरासरी भाव ₹{modal} प्रति क्विंटल आहे "
                     f"(किमान ₹{min_p}, कमाल ₹{max_p}). "
                     f"[आकडेवारी दिनांक: {data_as_of}, स्रोत: Agmarknet]"
                 )
             else:
                 formatted_text = (
-                    f"{mandi_name} मंडी में {top_match.get('commodity_hi', commodity)} का "
+                    f"{mandi_display} मंडी में {top_match.get('commodity_hi', commodity)} का "
                     f"मॉडल भाव ₹{modal} प्रति क्विंटल है "
                     f"(न्यूनतम ₹{min_p}, अधिकतम ₹{max_p})। "
                     f"[आंकड़े दिनांक: {data_as_of}, स्रोत: Agmarknet]"

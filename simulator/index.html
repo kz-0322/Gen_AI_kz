@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कृषी सहाय्यक (Agricultural Assistant) - WhatsApp Simulator</title>
+    <style>
+        :root {
+            --wa-green: #075E54;
+            --wa-light-green: #128C7E;
+            --wa-chat-bg: #EFEAE2;
+            --wa-bubble-user: #D9FDD3;
+            --wa-bubble-bot: #FFFFFF;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #111b21;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            height: 90vh;
+        }
+        .chat-pane {
+            display: flex;
+            flex-direction: column;
+            background: var(--wa-chat-bg);
+            border-right: 1px solid #ddd;
+        }
+        .header {
+            background: var(--wa-green);
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .header-sub {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+        }
+        .msg-user {
+            align-self: flex-end;
+            background: var(--wa-bubble-user);
+            border-bottom-right-radius: 2px;
+        }
+        .msg-bot {
+            align-self: flex-start;
+            background: var(--wa-bubble-bot);
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .msg-meta {
+            font-size: 10px;
+            color: #888;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .badge-verified { background: #e0f2fe; color: #0369a1; }
+        .badge-safety { background: #fef3c7; color: #b45309; }
+        .badge-refusal { background: #fee2e2; color: #b91c1c; }
+        
+        .input-bar {
+            background: #f0f2f5;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .input-bar input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+        .btn {
+            background: var(--wa-light-green);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-mic {
+            background: #dc2626;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .side-pane {
+            background: #f8fafc;
+            padding: 16px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+        .side-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #0f172a;
+            border-bottom: 2px solid var(--wa-light-green);
+            padding-bottom: 4px;
+        }
+        .quick-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quick-btn:hover {
+            background: #f1f5f9;
+            border-color: var(--wa-light-green);
+        }
+        .trace-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+        .trace-table th, .trace-table td {
+            border: 1px solid #cbd5e1;
+            padding: 4px 6px;
+            text-align: left;
+        }
+        .trace-table th { background: #e2e8f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main WhatsApp Simulator Pane -->
+        <div class="chat-pane">
+            <div class="header">
+                <div>
+                    <div class="header-title">🌾 Sagveek कृषी सहाय्यक (AI Assistant)</div>
+                    <div class="header-sub">प्रमाणित ICAR/KVK ज्ञानकोश • WhatsApp Cloud API</div>
+                </div>
+                <div>
+                    <select id="langSelect" style="padding: 4px; border-radius: 4px; border: none; font-size: 12px;">
+                        <option value="mr" selected>मराठी (Marathi)</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="msg msg-bot">
+                    <span class="badge badge-verified">अधिकृत कृषी सहाय्यक</span>
+                    <div>नमस्कार शेतकरी बंधूंनो! मी आपला व्हॉईस-फर्स्ट कृषी सहाय्यक आहे. आपण कापूस, सोयाबीन, गहू, खते, रोग, बाजारभाव किंवा हवामानाबद्दल प्रश्न विचारू शकता.</div>
+                    <div class="msg-meta">10:00 AM</div>
+                </div>
+            </div>
+
+            <div class="input-bar">
+                <button class="btn btn-mic" id="recordBtn" title="Hold/Click to Record Voice">🎤</button>
+                <input type="text" id="textInput" placeholder="येथे प्रश्न टाईप करा किंवा माइक दाबा..." onkeydown="if(event.key==='Enter') sendText()">
+                <button class="btn" onclick="sendText()">पाठवा</button>
+            </div>
+        </div>
+
+        <!-- Diagnostics & Quick Queries Side Pane -->
+        <div class="side-pane">
+            <div class="side-title">उदाहरणे (Quick Queries)</div>
+            <button class="quick-btn" onclick="runExample('कापूस पिकात पाने पिवळी का पडतात आणि काय उपाय करावा?', 'mr')">
+                🌱 <b>कापूस पाने पिवळी</b> (Section 10 Marathi)
+            </button>
+            <button class="quick-btn" onclick="runExample('अकोला मंडी मध्ये कापूस चा भाव काय आहे?', 'mr')">
+                📈 <b>अकोला कापूस बाजारभाव</b> (Mandi Live Tool)
+            </button>
+            <button class="quick-btn" onclick="runExample('नागपूर चे हवामान कसे राहील पाऊस पडेल का?', 'mr')">
+                🌦️ <b>नागपूर हवामान अंदाज</b> (IMD Weather Tool)
+            </button>
+            <button class="quick-btn" onclick="runExample('सोयाबीन वरील तांबेरा रोगासाठी कोणता स्प्रे घ्यावा?', 'mr')">
+                ⚠️ <b>सोयाबीन तांबेरा फवारणी</b> (Pesticide Safety)
+            </button>
+            <button class="quick-btn" onclick="runExample('मंगळ ग्रहावर कापूस कसा पिकवायचा?', 'mr')">
+                🚫 <b>अप्रमाणित प्रश्न</b> (Refusal & KCC 1800-180-1551)
+            </button>
+
+            <div class="side-title" style="margin-top: 20px;">थेट ट्रेसिंग (11-Step Latency)</div>
+            <div id="traceSummary" style="font-size: 12px; color: #475569; margin-bottom: 6px;">कोणतीही क्वेरी चालवल्यानंतर तपशील दिसेल.</div>
+            <table class="trace-table" id="traceTable" style="display: none;">
+                <thead>
+                    <tr><th>पायरी (Step)</th><th>वेळ (ms)</th></tr>
+                </thead>
+                <tbody id="traceTbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        async function sendText(overrideText = null, overrideLang = null) {
+            const input = document.getElementById('textInput');
+            const text = overrideText || input.value.trim();
+            if (!text) return;
+            const lang = overrideLang || document.getElementById('langSelect').value;
+
+            appendMessage('user', text);
+            if (!overrideText) input.value = '';
+
+            const formData = new FormData();
+            formData.append('text', text);
+            formData.append('language', lang);
+            formData.append('phone', '+919822012345');
+
+            try {
+                const res = await fetch('/api/v1/simulator/message', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                handleBotResponse(data);
+            } catch (err) {
+                appendMessage('bot', 'त्रुटी: सर्व्हरशी संपर्क होऊ शकला नाही.');
+            }
+        }
+
+        function runExample(text, lang) {
+            document.getElementById('langSelect').value = lang;
+            sendText(text, lang);
+        }
+
+        function appendMessage(sender, text, meta = {}) {
+            const container = document.getElementById('messages');
+            const div = document.createElement('div');
+            div.className = `msg msg-${sender}`;
+
+            let badgeHtml = '';
+            if (meta.decision === 'refuse') {
+                badgeHtml = '<span class="badge badge-refusal">सल्ला नकार (Refusal / KCC)</span><br>';
+            } else if (meta.safety_note) {
+                badgeHtml = '<span class="badge badge-safety">कीटकनाशक सुरक्षा सूचना</span><br>';
+            } else if (sender === 'bot') {
+                badgeHtml = '<span class="badge badge-verified">प्रमाणित माहिती</span><br>';
+            }
+
+            const now = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            div.innerHTML = `${badgeHtml}<div>${text.replace(/\n/g, '<br>')}</div><div class="msg-meta">${now}</div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function handleBotResponse(data) {
+            appendMessage('bot', data.answer_text, {
+                decision: data.decision,
+                safety_note: data.safety_note_appended
+            });
+
+            // Update traces in side pane
+            document.getElementById('traceSummary').innerHTML = 
+                `<b>एकूण वेळ:</b> ${data.total_latency_ms} ms<br>` +
+                `<b>हेतू (Intent):</b> ${data.intent} | <b>निर्णय:</b> ${data.decision}<br>` +
+                `<b>विश्वासार्हता:</b> ${(data.confidence_score * 100).toFixed(1)}%`;
+
+            const tbody = document.getElementById('traceTbody');
+            tbody.innerHTML = '';
+            if (data.step_traces) {
+                data.step_traces.forEach(st => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${st.step_number}. ${st.step_name}</td><td>${st.latency_ms} ms</td>`;
+                    tbody.appendChild(tr);
+                });
+                document.getElementById('traceTable').style.display = 'table';
+            }
+        }
+
+        // Microphone recording
+        const recordBtn = document.getElementById('recordBtn');
+        recordBtn.onclick = async () => {
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                    mediaRecorder.onstop = async () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        appendMessage('user', '🎤 [व्हॉईस नोट पाठवली - Voice Note]');
+                        const formData = new FormData();
+                        formData.append('audio_file', audioBlob, 'recording.wav');
+                        formData.append('language', document.getElementById('langSelect').value);
+                        formData.append('phone', '+919822012345');
+                        const res = await fetch('/api/v1/simulator/message', { method: 'POST', body: formData });
+                        const data = await res.json();
+                        handleBotResponse(data);
+                    };
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordBtn.style.background = '#16a34a';
+                    recordBtn.innerText = '⏹️';
+                } catch(e) {
+                    alert('मायक्रोफोन परवानगी नाकारली किंवा उपलब्ध नाही.');
+                }
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordBtn.style.background = '#dc2626';
+                recordBtn.innerText = '🎤';
+            }
+        };
+    </script>
+</body>
+</html>
